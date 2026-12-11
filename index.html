@@ -1674,7 +1674,7 @@ function render(){clearTimeout(feedbackTimer);renderHeader();main.querySelectorA
 /* ───────── 体験版の終わり ───────── */
 function showTrialEnd(){closeDialog(false);cancelVoice();stopStory();story=null;countdownMs=0;screen='trialEnd';render();}
 function renderTrialEnd(){const bg='tidepool_cave_bg',s=document.createElement('section');s.className='scene end-stage trial-end';s.id='scene';s.dataset.bg=bg;
- s.innerHTML=image(bg,'bg','')+'<div class="scene-shade"></div><div class="end-card"><h1>体験版は、ここまでです。</h1><p>第1部「港町」の三つの章と、まとめの冒険「潮だまりの洞くつ」を<br class="sp-br">遊んでいただき、ありがとうございました。<br>旗・船室・マストを取りもどした冒険は、この先、港の外へと続きます。<br><strong>製品版をお楽しみください。</strong></p><div class="end-actions" id="end-actions"></div></div>';main.append(s);
+ s.innerHTML=image(bg,'bg','')+'<div class="scene-shade"></div><div class="end-card"><h1>体験版は、ここまでです。</h1><p>第1部「港町」の三つの章と、まとめの冒険「潮だまりの洞くつ」を<br class="sp-br">遊んでいただき、ありがとうございました。<br>旗・船室・マストを取りもどした冒険は、この先、港の外へと続きます。<br><strong>製品版をお楽しみください。</strong></p><p>冒険のつづきは、製品版で遊べます。</p><a class="btn primary" style="text-decoration:none" href="https://mizs.booth.pm/items/9332350" target="_blank" rel="noopener">製品版はこちら（BOOTHで見る）</a><div class="end-actions" id="end-actions"></div></div>';main.append(s);
  const home=button(homeName()+'へもどる',()=>goHome(),'btn primary');home.id='trial-home';$('end-actions').append(home);setTimeout(()=>home.focus(),0);}
 function goHome(){cancelVoice();stopStory();clearTimeout(yardTimer);yard=null;countdownMs=0;if(r&&r.phase==='defeat')store.lastOutcome='worried';else if(r&&r.phase==='complete')store.lastOutcome='smile';else if(active())store.lastOutcome='neutral';if(r&&!active())r=null;screen='home';paused=false;closeDialog(false);save();render();}
 function renderHeader(){head.innerHTML='';
